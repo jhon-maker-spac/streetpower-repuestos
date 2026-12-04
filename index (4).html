@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Street Power Repuestos para motos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Barlow:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style id="css">
+:root{--bg:#050b1f;--bg2:#0a1a4d;--blue:#2ea8ff;--ink:#f2f6ff;--mut:#9db4e6;--yel:#ffd400;--red:#ff2a2a;
+--head:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--body:'Barlow',system-ui,sans-serif;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:radial-gradient(900px 520px at 50% -8%,#14389a77,transparent),var(--bg);color:var(--ink);font:400 1rem/1.5 var(--body)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px 420px at 85% 30%,#1e6bff55,transparent 70%),radial-gradient(380px 380px at 8% 72%,#ffd40026,transparent 70%)}
+header{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 4vw 0;padding:8px 10px 8px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 34px rgba(0,0,12,.45)}
+nav{display:flex;gap:6px}
+.nl{display:inline-flex;align-items:center;gap:8px;padding:.5em .9em;border-radius:12px;border:1px solid transparent;color:var(--ink);text-decoration:none;font:600 .95rem var(--body);transition:background .2s,border-color .2s}
+.nl:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22)}
+.nl.wa-link{background:rgba(18,168,70,.35);border-color:rgba(60,220,120,.5)}
+.nl svg,.ic svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stats{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:52rem;margin:38px auto 0;text-align:left}
+.stat{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 26px rgba(0,0,12,.35)}
+.stat .t{display:block;color:var(--mut);font-size:.85rem}
+.stat .v{display:block;font:900 1.9rem/1.1 var(--head);font-style:italic}
+.ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;color:var(--blue);background:rgba(46,168,255,.2);border:1px solid rgba(46,168,255,.45)}
+@media(max-width:560px){.nl span{display:none}.nl{padding:.6em}.logo{font-size:1.2rem}h1{font-size:clamp(2.9rem,16vw,5.2rem)}.plate{font-size:clamp(1.3rem,8vw,2.3rem)}}
+.logo{font:900 1.45rem/1 var(--head);font-style:italic;text-shadow:0 0 12px var(--blue)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:.5em;padding:.65em 1.2em;border-radius:10px;border:0;font:700 1rem var(--body);cursor:pointer;text-decoration:none;color:#fff;background:#12a846}
+.btn.blue{background:var(--blue);color:#021033}
+.btn.ghost{background:transparent;border:1.5px solid var(--blue);color:var(--ink)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:72px 5vw 64px}
+.flag{position:absolute;top:0;width:min(34vw,260px);height:230px;background:conic-gradient(#e8f0ff 25%,#0a1a4d 0 50%,#e8f0ff 0 75%,#0a1a4d 0) 0 0/36px 36px;opacity:.32;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.flag.l{left:0;transform:skewY(8deg)}.flag.r{right:0;transform:skewY(-8deg)}
+/* Identidad tipográfica inspirada en el rótulo de referencia:
+   pincel/rotulador, inclinación agresiva y contraste blanco + azul.
+   El resto de la identidad visual conserva Barlow. */
+:root{--ol:2px 2px 0 #02060f,-2px 2px 0 #02060f,2px -2px 0 #02060f,-2px -2px 0 #02060f,0 4px 0 #02060f}
+h1{position:relative;isolation:isolate;margin:0;font:900 clamp(3.4rem,13vw,8.4rem)/.86 var(--head);font-style:italic;letter-spacing:-.02em;text-transform:uppercase;color:#fff;transform:skewX(-4deg) rotate(-1.5deg);filter:url(#rough);text-shadow:var(--ol),0 0 8px #2ea8ff,0 0 30px #1e6bff;animation:neon-on 2.4s step-end 1 both}
+h1::before{content:"";position:absolute;z-index:-1;inset:-18% -4%;background:radial-gradient(closest-side,#1e6bffaa,transparent 75%);filter:blur(26px);opacity:.7;animation:bloom 2.4s ease-out 1 both}
+.plate{position:relative;isolation:isolate;display:inline-block;margin-top:14px;padding:.08em .7em .14em;font:900 clamp(1.5rem,5.2vw,3.2rem)/1.05 var(--head);font-style:italic;letter-spacing:.01em;text-transform:uppercase;color:#2f8bff;transform:translateX(9%) skewX(-10deg) rotate(-1.5deg);text-shadow:var(--ol),0 0 10px #1e6bff,0 0 26px #168cff;animation:neon-on-b 1.8s step-end .7s 1 both}
+.plate::before{content:"";position:absolute;z-index:-2;inset:-12% -9% -16%;background:#1e6bff;clip-path:polygon(0 30%,5% 8%,11% 22%,18% 0,27% 18%,36% 4%,45% 20%,55% 2%,64% 16%,74% 0,83% 18%,92% 6%,100% 26%,95% 52%,100% 74%,91% 100%,81% 82%,70% 100%,60% 84%,49% 100%,38% 85%,27% 100%,16% 84%,7% 98%,0 70%,4% 50%);animation:splash 1.8s step-end .7s 1 both}
+.plate::after{content:"";position:absolute;z-index:-1;inset:0;background:#040918;clip-path:polygon(1% 18%,7% 6%,19% 12%,32% 2%,47% 10%,62% 3%,77% 11%,93% 5%,99% 20%,96% 40%,100% 60%,94% 80%,82% 74%,69% 96%,53% 84%,39% 98%,24% 86%,9% 95%,2% 78%,5% 56%,0 38%)}
+@keyframes neon-on{0%{color:#22336b;text-shadow:var(--ol);animation-timing-function:step-end}10%{color:#fff;text-shadow:var(--ol),0 0 6px #2ea8ff,0 0 18px #1e6bff}13%{color:#22336b;text-shadow:var(--ol)}22%{color:#fff;text-shadow:var(--ol),0 0 8px #2ea8ff,0 0 24px #1e6bff}26%{color:#2a3d7d;text-shadow:var(--ol),0 0 4px #1e6bff}30%{color:#fff;text-shadow:var(--ol),0 0 10px #2ea8ff,0 0 34px #1e6bff}33%{color:#22336b;text-shadow:var(--ol)}44%{color:#fff;text-shadow:var(--ol),0 0 12px #6cc4ff,0 0 52px #2a7bff,0 0 90px #1e6bff;animation-timing-function:ease-out}100%{color:#fff;text-shadow:var(--ol),0 0 8px #2ea8ff,0 0 30px #1e6bff}}
+@keyframes neon-on-b{0%{color:#1a2a5c;text-shadow:var(--ol);animation-timing-function:step-end}14%{color:#2f8bff;text-shadow:var(--ol),0 0 8px #1e6bff}18%{color:#1a2a5c;text-shadow:var(--ol)}34%{color:#2f8bff;text-shadow:var(--ol),0 0 10px #1e6bff,0 0 22px #168cff}38%{color:#1a2a5c;text-shadow:var(--ol)}50%{color:#6cb4ff;text-shadow:var(--ol),0 0 14px #4aa8ff,0 0 44px #1e6bff;animation-timing-function:ease-out}100%{color:#2f8bff;text-shadow:var(--ol),0 0 10px #1e6bff,0 0 26px #168cff}}
+@keyframes splash{0%{opacity:.15}20%{opacity:.8}24%{opacity:.2}36%{opacity:1}40%{opacity:.4}50%{opacity:1}100%{opacity:1}}
+@keyframes bloom{0%,8%{opacity:0}44%{opacity:1}100%{opacity:.7}}
+@media(max-width:560px){h1{font-size:clamp(2.9rem,16vw,5.2rem)}.plate{font-size:clamp(1.3rem,8vw,2.3rem)}}
+h1.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);border:0;filter:none;animation:none;transform:none}
+h1.sr::before{display:none}
+.logovid{position:relative;width:min(92vw,560px);aspect-ratio:640/568;margin:0 auto}
+.logovid .rep{position:absolute;left:0;right:0;top:71%;text-align:center;font:400 clamp(2.1rem,11vw,4.1rem)/1 'Permanent Marker','Arial Black',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;color:#2f8bff;transform:skewX(-6deg);text-shadow:var(--ol),0 0 10px #1e6bff,0 0 26px #168cff;animation:neon-on-b 1.8s step-end 1.2s 1 both}
+.logovid video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer;mix-blend-mode:screen}
+.hero p{position:relative;max-width:34rem;margin:22px auto 26px;color:var(--mut);font-size:1.1rem}
+.cta{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:36px 5vw}
+h2.sec{margin:0 0 14px;font:900 clamp(2rem,6vw,3rem)/1 var(--head);font-style:italic;text-shadow:0 0 14px #1e6bff99}
+.filters{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:.4em 1em;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);font:600 .95rem var(--body);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);color:#021033;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.empty{color:var(--mut)}
+.card-container{--a:var(--blue);position:relative;aspect-ratio:3/4.25;perspective:1100px;cursor:pointer;border-radius:18px}
+.card-container.gen{--a:var(--yel)}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.card-container:hover .card{transform:rotateY(180deg)}}
+.card-container.flipped .card{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;display:flex;flex-direction:column;padding:16px;border-radius:18px;border:1.5px solid var(--a);background:linear-gradient(160deg,#0d2370,#050b1f 72%);box-shadow:0 0 24px -4px var(--a);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card-back{transform:rotateY(180deg)}
+.tag{position:absolute;z-index:2;top:14px;left:14px;padding:2px 12px;background:var(--red);color:#fff;font:800 .85rem var(--head);font-style:italic;transform:skew(-10deg);animation:pulse 2s ease-in-out infinite}
+.kind{position:absolute;top:14px;right:14px;padding:1px 9px;border:1px solid var(--a);border-radius:4px;color:var(--a);font:700 .78rem var(--body)}
+.art{position:relative;flex:1;display:grid;place-items:center;margin:30px 0 8px;min-height:0}
+.art::before{content:"";position:absolute;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c,var(--a)),transparent 68%);opacity:.55;filter:blur(8px);transition:background .4s}
+.art img,.ph{position:relative;max-width:78%;max-height:100%;animation:float 3.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+.ph{font-size:4.4rem;line-height:1;filter:drop-shadow(0 6px 14px var(--c,var(--a)))}
+.card-face p{margin:0;color:var(--mut);font-size:.88rem}
+.card-face h2{margin:2px 0 6px;font:900 1.7rem/1 var(--head);font-style:italic}
+.card-front strong{font:900 2.1rem/1 var(--head);font-style:italic;text-shadow:0 0 14px var(--a)}
+.card-back ul{margin:10px 0;padding-left:1.1em;font-size:.92rem}
+.dots{display:flex;gap:8px;margin:2px 0 10px}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid #ffffff55;cursor:pointer;padding:0}
+.dot[aria-checked=true]{border-color:#fff;box-shadow:0 0 0 3px var(--a)}
+.card-back .btn{margin-top:auto}
+.loc{display:grid;gap:18px;grid-template-columns:auto 1fr;align-items:center;max-width:44rem;padding:22px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,12,.4)}
+.loc svg{width:56px;height:56px}
+.loc p{margin:0 0 12px}
+.rows{display:grid;gap:10px;max-width:40rem;margin:14px 0}
+.row{display:grid;grid-template-columns:1fr 9.5rem;gap:10px;align-items:center}
+.row label{font-size:.95rem}
+input[type=text],input[type=number],input[type=tel]{width:100%;padding:.55em .7em;border-radius:8px;border:1.5px solid rgba(46,168,255,.5);background:#050b1f;color:var(--ink);font:inherit}
+.note{color:var(--mut);font-size:.9rem;max-width:40rem}
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:22px 5vw;border-top:1px solid rgba(46,168,255,.25);color:var(--mut);font-size:.9rem}
+footer button{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit}
+@keyframes float{50%{transform:translateY(-9px) rotate(-2deg)}}
+@keyframes pulse{50%{box-shadow:0 0 14px 2px #ff2a2a99}}
+@keyframes neon{0%{opacity:.2}12%{opacity:1}18%{opacity:.3}30%{opacity:1}36%{opacity:.5}100%{opacity:1}}
+@media(max-width:480px){.loc{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:26px}
+.brand{display:flex;flex-direction:column;gap:2px;text-align:left;padding:16px;border-radius:16px;color:var(--ink);cursor:pointer;font:inherit;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:transform .2s,border-color .2s}
+.brand:hover,.brand.on{transform:translateY(-3px);border-color:var(--blue)}
+.brand .bn{font:900 1.7rem/1 var(--head);font-style:italic}.brand .bc{color:var(--blue);font-weight:700;font-size:.9rem}.brand .bm{color:var(--mut);font-size:.82rem}
+.finder{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.finder select{flex:1 1 150px;padding:.6em .8em;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:var(--ink);font:inherit}
+.finder option{color:#000}
+.vt{display:flex;gap:6px;margin:6px 0}.vt .chip{padding:.25em .8em;font-size:.85rem}
+.card-front strong.ask{font-size:1.4rem}
+.btn.off{background:#4a5470;color:#cfd8ee;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">STREET POWER</span>
+  <nav aria-label="Menú">
+    <a class="nl" href="#catalogo" aria-label="Catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span>Catálogo</span></a>
+    <a class="nl" href="#ubicacion" aria-label="Ubicación"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Ubicación</span></a>
+    <a class="nl wa-link" id="waTop" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><span>WhatsApp</span></a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="flag l"></div><div class="flag r"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rough" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <h1 class="sr">Street Power Repuestos</h1>
+  <div class="logovid"><video id="logoVid" src="logo-negro.mp4" muted playsinline autoplay preload="auto" aria-hidden="true"></video><span class="rep" aria-hidden="true">Repuestos</span></div>
+  <p>Repuestos y accesorios para motos, originales y genéricos. Mira los detalles de cada producto y pídelo por WhatsApp.</p>
+  <div class="cta">
+    <a class="btn blue" href="#catalogo">Ver catálogo</a>
+    <a class="btn ghost" href="#ubicacion">Cómo llegar</a>
+  </div>
+</div>
+
+<section id="catalogo">
+  <h2 class="sec">Elige tu moto</h2>
+  <div class="brands" id="brands"></div>
+  <h2 class="sec" id="lista">Repuestos</h2>
+  <div class="finder"><select id="selB" aria-label="Marca"></select><select id="selM" aria-label="Modelo"></select></div>
+  <div class="filters">
+    <div class="chips" id="fKind" aria-label="Tipo"></div>
+    <div class="chips" id="fCat" aria-label="Categoría"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="ubicacion">
+  <h2 class="sec">Ubicación</h2>
+  <div class="loc">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#2ea8ff" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    <div>
+      <p id="addr"></p>
+      <a class="btn blue" id="mapBtn" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <span>Street Power Repuestos</span>
+  <a href="admin.html" style="color:var(--mut)">Acceso del personal</a>
+</footer>
+
+<script type="application/json" id="state">{"wa":"573000000000","addr":"","products":[{"id":"p1","name":"Masa trasera","brand":"Bajaj","model":"Boxer CT y KS","cat":"Ruedas","v":[{"k":"o","p":95000}]},{"id":"p2","name":"Tanque","brand":"Bajaj","model":"Boxer CT y KS","cat":"Carrocería","v":[{"k":"o","p":150000}]},{"id":"p3","name":"Careta","brand":"Bajaj","model":"Boxer CT y KS","cat":"Carrocería","v":[{"k":"o","p":null}]},{"id":"p4","name":"Tapa cadena","brand":"Bajaj","model":"Boxer CT y KS","cat":"Carrocería","v":[{"k":"","p":null}]},{"id":"p5","name":"Tapa cadena cromada","brand":"Bajaj","model":"Boxer CT y KS","cat":"Carrocería","v":[{"k":"","p":null}]},{"id":"p6","name":"Rin delantero","brand":"Bajaj","model":"Boxer CT y KS","cat":"Ruedas","v":[{"k":"","p":null}]},{"id":"p7","name":"Rin trasero","brand":"Bajaj","model":"Boxer CT y KS","cat":"Ruedas","v":[{"k":"","p":null}]},{"id":"p8","name":"Tacómetro digital","brand":"Bajaj","model":"Boxer CT y KS","cat":"Instrumentos","v":[{"k":"","p":null}]},{"id":"p9","name":"Farola LED","brand":"Bajaj","model":"Boxer CT y KS","cat":"Luces","v":[{"k":"","p":null}]},{"id":"p10","name":"Mofle","brand":"Bajaj","model":"Boxer CT y KS","cat":"Escape","v":[{"k":"g","p":120000}]},{"id":"p11","name":"Pechera de lujo","brand":"Bajaj","model":"Boxer CT y KS","cat":"Protección","v":[{"k":"","p":95000}]},{"id":"p12","name":"Disco flotante","brand":"Bajaj","model":"Boxer CT y KS","cat":"Frenos","v":[{"k":"","p":100000}]},{"id":"p13","name":"Kit de freno disco","brand":"Bajaj","model":"Boxer CT y KS","cat":"Frenos","v":[{"k":"","p":360000}]},{"id":"p14","name":"Disco delantero Twin","brand":"Bajaj","model":"NS 200","cat":"Frenos","v":[{"k":"","p":80000}]},{"id":"p15","name":"Cilindro","brand":"Bajaj","model":"NS 200","cat":"Motor","v":[{"k":"o","p":null}]},{"id":"p16","name":"Kit de arrastre","brand":"Bajaj","model":"NS 200","cat":"Transmisión","v":[{"k":"","p":null}]},{"id":"p17","name":"Monoshock","brand":"Bajaj","model":"NS 200","cat":"Suspensión","v":[{"k":"o","p":null}]},{"id":"p18","name":"Pechera","brand":"Suzuki","model":"DR 150","cat":"Protección","v":[{"k":"","p":95000}]},{"id":"p19","name":"Pechera de lujo","brand":"Honda","model":"XR 190","cat":"Protección","v":[{"k":"o","p":95000}]},{"id":"p20","name":"Disco flotante con soporte","brand":"AKT","model":"NKD 125","cat":"Frenos","v":[{"k":"","p":95000}]},{"id":"p21","name":"Sistema de freno disco completo","brand":"Hero","model":"Eco Deluxe","cat":"Frenos","v":[{"k":"","p":400000}]},{"id":"p22","name":"Slider de teflón","brand":"Universal","model":"Varias motos","cat":"Protección","v":[{"k":"","p":30000}]},{"id":"p23","name":"Guaya blindada de freno disco","brand":"Universal","model":"Varias motos","cat":"Frenos","v":[{"k":"","p":null}],"colors":["Rosado","Plata","Negro","Azul","Rojo"]},{"id":"p24","name":"Corta vientos Acerbis","brand":"Universal","model":"Varias motos","cat":"Protección","v":[{"k":"","p":60000}],"colors":["Rojo","Amarillo","Azul","Verde","Negro"]}]}</script>
+<script id="app">
+const COL={Rojo:'#ff2a2a',Amarillo:'#ffd400',Azul:'#1e6bff',Verde:'#39ff14',Negro:'#2a3350',Rosado:'#ff4f9a',Plata:'#c9d3e6'};
+const ICON={Frenos:'🛑',Ruedas:'🛞',Protección:'🛡️',Carrocería:'🏍️',Motor:'⚙️',Transmisión:'⛓️',Escape:'💨',Instrumentos:'⏱️',Luces:'💡',Suspensión:'🔩'};
+const KL={o:'Original',g:'Genérico','':''};
+let S={wa:'573000000000',addr:'',products:[]};
+try{S=Object.assign(S,JSON.parse(document.getElementById('state').textContent))}catch(e){}
+const P=S.products;
+const moto=p=>p.brand==='Universal'?'varias motos':p.brand+' '+p.model;
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const money=n=>'$'+Number(n).toLocaleString('es-CO');
+let fb='',fm='',cat='Todos',kind='Todos';
+const $=s=>document.querySelector(s);
+
+function chips(el,list,cur,set){
+  el.innerHTML=list.map(x=>`<button class="chip" aria-pressed="${x===cur}">${x}</button>`).join('');
+  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{set(b.textContent);draw()});
+}
+function cardHTML(p,i,kk){
+  const c=p.colors&&p.colors[0],vi=kk?Math.max(0,p.v.findIndex(x=>x.k===kk)):0,v=p.v[vi];
+  return `<div class="card-container ${v.k==='g'?'gen':''}" tabindex="0" role="group" aria-label="${p.name}" data-id="${p.id}" data-vi="${vi}" ${c?`data-col="${c}"`:''} style="--d:${(i%4)*.4}s${c?`;--c:${COL[c]}`:''}">
+<div class="card">
+<div class="card-face card-front">
+${KL[v.k]?`<span class="kind">${KL[v.k]}</span>`:''}
+<div class="art">${p.img?`<img src="${p.img}" alt="${p.name}">`:`<span class="ph" aria-hidden="true">${ICON[p.cat]||'🏍️'}</span>`}</div>
+<p>${p.brand==='Universal'?'Varias motos':p.model}, ${p.cat}</p>
+<h2>${p.name}</h2>
+<strong${v.p?'':' class="ask"'} data-price="${v.p||''}">${v.p?money(v.p):'Consultar'}</strong>
+</div>
+<div class="card-face card-back">
+<h2>Compatible con</h2>
+<p>${moto(p)}</p>
+${p.v.length>1?`<div class="vt">${p.v.map((x,j)=>`<button class="chip vb" data-j="${j}" aria-pressed="${j===vi}">${KL[x.k]}</button>`).join('')}</div>`:''}
+${p.colors?`<div class="dots" role="radiogroup" aria-label="Color">${p.colors.map((k,j)=>`<button class="dot" role="radio" aria-checked="${j===0}" aria-label="${k}" title="${k}" data-c="${k}" style="background:${COL[k]}"></button>`).join('')}</div>`:''}
+<a class="btn wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+</div></div></div>`;
+}
+function link(el,p){
+  if(p.out){const a=el.querySelector('.wa');a.removeAttribute('href');a.textContent='Agotado';a.classList.add('off');return}
+  const c=el.dataset.col,v=p.v[+el.dataset.vi];
+  const t=`Hola Street Power, quiero pedir: ${p.name}${KL[v.k]?' ('+KL[v.k]+')':''} para ${moto(p)}${c?', color '+c:''}. Precio: ${v.p?money(v.p):'a consultar'}`;
+  el.querySelector('.wa').href=`https://wa.me/${S.wa}?text=${encodeURIComponent(t)}`;
+}
+function countTo(el,to){
+  if(RM){el.textContent=money(to);return}
+  const t0=performance.now(),d=900;
+  (function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);
+    el.textContent=money(k<1?Math.round(to*e/100)*100:to);
+    if(k<1)requestAnimationFrame(f)})(t0);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){countTo(e.target,+e.target.dataset.price);io.unobserve(e.target)}
+}),{threshold:.4});
+
+function draw(){
+  const BR=[...new Set(P.map(p=>p.brand))];
+  const bx=$('#brands');
+  bx.innerHTML=BR.map(b=>{const L=P.filter(p=>p.brand===b),m=[...new Set(L.map(p=>p.model))];
+    return `<button class="brand${b===fb?' on':''}" data-b="${b}"><span class="bn">${b}</span><span class="bc">${L.length} repuesto${L.length>1?'s':''}</span><span class="bm">${m.join(', ')}</span></button>`}).join('');
+  bx.querySelectorAll('.brand').forEach(x=>x.onclick=()=>{fb=x.dataset.b;fm='';draw();$('#lista').scrollIntoView()});
+  const sb=$('#selB'),sm=$('#selM');
+  sb.innerHTML='<option value="">Todas las marcas</option>'+BR.map(b=>`<option${b===fb?' selected':''}>${b}</option>`).join('');
+  const ms=[...new Set(P.filter(p=>!fb||p.brand===fb).map(p=>p.model))];
+  sm.innerHTML='<option value="">Todos los modelos</option>'+ms.map(m=>`<option${m===fm?' selected':''}>${m}</option>`).join('');
+  sb.onchange=()=>{fb=sb.value;fm='';draw()};sm.onchange=()=>{fm=sm.value;draw()};
+  chips($('#fKind'),['Todos','Original','Genérico'],kind,v=>kind=v);
+  chips($('#fCat'),['Todos',...new Set(P.map(p=>p.cat))],cat,v=>cat=v);
+  const kk={Original:'o',Genérico:'g'}[kind];
+  const L=P.filter(p=>(!fb||p.brand===fb)&&(!fm||p.model===fm)&&(cat==='Todos'||p.cat===cat)&&(!kk||p.v.some(x=>x.k===kk)));
+  const g=$('#grid');
+  g.innerHTML=L.length?L.map((p,i)=>cardHTML(p,i,kk)).join(''):'<p class="empty">No hay repuestos con ese filtro. Prueba con otra marca o categoría.</p>';
+  g.querySelectorAll('.card-container').forEach(el=>{
+    const p=P.find(x=>x.id===el.dataset.id);
+    link(el,p);
+    el.addEventListener('click',()=>{if(!matchMedia('(hover:hover)').matches)el.classList.toggle('flipped')});
+    el.addEventListener('keydown',e=>{if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.classList.toggle('flipped')}});
+    el.querySelector('.wa').addEventListener('click',e=>e.stopPropagation());
+    el.querySelectorAll('.dot').forEach(d=>d.addEventListener('click',e=>{
+      e.stopPropagation();
+      el.dataset.col=d.dataset.c;el.style.setProperty('--c',COL[d.dataset.c]);
+      el.querySelectorAll('.dot').forEach(x=>x.setAttribute('aria-checked',x===d));
+      link(el,p);
+    }));
+    el.querySelectorAll('.vb').forEach(b=>b.addEventListener('click',e=>{
+      e.stopPropagation();
+      const j=+b.dataset.j,x=p.v[j],s=el.querySelector('.card-front strong'),kb=el.querySelector('.kind');
+      el.dataset.vi=j;el.classList.toggle('gen',x.k==='g');
+      el.querySelectorAll('.vb').forEach(y=>y.setAttribute('aria-pressed',y===b));
+      if(kb)kb.textContent=KL[x.k];
+      s.className=x.p?'':'ask';
+      if(x.p)countTo(s,x.p);else s.textContent='Consultar';
+      link(el,p);
+    }));
+  });
+  g.querySelectorAll('strong[data-price]').forEach(s=>{if(s.dataset.price){s.textContent=money(0);io.observe(s)}});
+}
+function drawLoc(){
+  const a=S.addr.trim();
+  $('#addr').textContent=a||'Aún no hay dirección. Agrégala desde el Modo dueño.';
+  const m=$('#mapBtn');
+  if(a){m.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);m.style.display=''}
+  else{m.removeAttribute('href');m.style.display='none'}
+  $('#waTop').href='https://wa.me/'+S.wa;
+}
+(function(){
+  const n=k=>P.filter(p=>p.v.some(x=>x.k===k)).length;
+  const I={f:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',s:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',d:'<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',m:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>'};
+  const L=[['Productos',P.length,I.f],['Originales',n('o'),I.s],['Genéricos',n('g'),I.d],['Pedidos','WhatsApp',I.m]];
+  document.querySelector('.hero').insertAdjacentHTML('beforeend','<div class="stats">'+L.map(x=>`<div class="stat"><div><span class="t">${x[0]}</span><strong class="v">${x[1]}</strong></div><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${x[2]}</svg></span></div>`).join('')+'</div>');
+})();
+(function(){const v=document.getElementById('logoVid');if(!v)return;if(RM){v.removeAttribute('autoplay');v.pause()}v.addEventListener('click',()=>{v.currentTime=0;v.play().catch(()=>{});const r=document.querySelector('.rep');if(r){r.style.animation='none';void r.offsetWidth;r.style.animation=''}})})();
+draw();drawLoc();
+</script>
+</body>
+</html>
