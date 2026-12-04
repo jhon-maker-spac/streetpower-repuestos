@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Street Power, administración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,900&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050b1f;--blue:#2ea8ff;--ink:#f2f6ff;--mut:#9db4e6;--yel:#ffd400;--head:'Barlow Condensed','Arial Narrow',Impact,sans-serif;--body:'Barlow',system-ui,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(800px 480px at 50% -10%,#14389a77,transparent),var(--bg);color:var(--ink);font:400 1rem/1.45 var(--body)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+[hidden]{display:none!important}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 26px rgba(0,0,12,.4);border-radius:16px}
+.logo{font:900 2.2rem/1 var(--head);font-style:italic;text-shadow:0 0 12px var(--blue)}
+.muted{color:var(--mut);font-size:.9rem}
+.btn{min-height:44px;padding:.5em 1.1em;border-radius:10px;border:1px solid transparent;font:700 1rem var(--body);color:#fff;background:#12a846;cursor:pointer}
+.btn.blue{background:var(--blue);color:#021033}.btn.ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}.btn.danger{background:#b3261e}
+input,select{width:100%;min-height:44px;padding:.5em .7em;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#050b1f;color:var(--ink);font:inherit}
+label{display:block;margin:10px 0 4px;font-size:.9rem;color:var(--mut)}
+#login{max-width:420px;margin:9vh auto 0;padding:26px 22px}
+#login .btn{width:100%;margin-top:10px}
+.sep{margin:18px 0 6px;text-align:center;color:var(--mut);font-size:.85rem}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:10px;margin:10px 4vw 0;padding:8px 12px;justify-content:space-between}
+.bar .btn{min-height:38px;padding:.3em .9em}
+.tabs{display:flex;gap:8px;margin:14px 4vw 0;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:.4em 1.2em;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--ink);font:600 1rem var(--body);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);color:#021033;border-color:var(--blue)}
+main section{margin:14px 4vw 40px;max-width:60rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1 1 200px}
+.prow{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px;margin-bottom:12px}
+.prow.out{opacity:.7}
+.th{width:64px;height:64px;border-radius:12px;overflow:hidden;background:#0a1a4d;display:grid;place-items:center;font-size:1.6rem}.th img{width:100%;height:100%;object-fit:cover}
+.info strong{display:block;font-size:1.05rem}
+.prices{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.prices label{flex:1 1 120px;margin:0}
+.acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;margin:0;color:var(--ink)}.sw input{width:22px;min-height:22px}
+dialog{width:min(94vw,520px);max-height:92vh;overflow:auto;padding:20px;border:1px solid rgba(255,255,255,.25);border-radius:18px;background:#0a1535;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,12,.7)}
+.radios{display:flex;flex-wrap:wrap;gap:8px 16px}.radios label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)}.radios input{width:20px;min-height:20px}
+.pv{width:100%;max-height:160px;object-fit:contain;border-radius:12px;margin-top:8px}
+.err{color:#ff8a80;min-height:1.3em;margin:8px 0 0}
+.row2{display:flex;gap:10px;margin-top:14px}.row2 .btn{flex:1}
+.card{padding:16px;margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);padding:.7em 1.2em;border-radius:12px;background:#12a846;color:#fff;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<main id="login" class="glass">
+  <div class="logo">STREET POWER</div>
+  <p class="muted">Panel de administración</p>
+  <button class="btn blue" id="bg">Continuar con Google</button>
+  <p class="muted" id="lm" role="status"></p>
+</main>
+
+<div id="app" hidden>
+  <header class="bar glass"><span class="logo" style="font-size:1.4rem">STREET POWER</span><span class="muted" id="who"></span><button class="btn ghost" id="out">Salir</button></header>
+  <nav class="tabs" aria-label="Secciones">
+    <button data-t="prod" aria-selected="true">Productos</button>
+    <button data-t="aj" data-own aria-selected="false">Ajustes</button>
+    <button data-t="eq" data-own aria-selected="false">Equipo</button>
+  </nav>
+  <main>
+    <section id="t-prod">
+      <div class="tools"><input id="q" type="search" placeholder="Buscar producto" aria-label="Buscar"><button class="btn blue" id="add">Agregar producto</button></div>
+      <p class="muted" id="count"></p><div id="list"></div>
+    </section>
+    <section id="t-aj" hidden class="glass card">
+      <label for="a-wa">WhatsApp con código de país</label><input id="a-wa" type="tel" inputmode="numeric">
+      <label for="a-ad">Dirección del local</label><input id="a-ad" type="text">
+      <div class="row2"><button class="btn blue" id="a-save">Guardar ajustes</button></div>
+    </section>
+    <section id="t-eq" hidden>
+      <div class="glass card"><label for="e-em">Correo del empleado</label><input id="e-em" type="email">
+        <label for="e-ro">Permiso</label><select id="e-ro"><option value="staff">Empleado (productos y precios)</option><option value="owner">Dueño (todo)</option></select>
+        <div class="row2"><button class="btn blue" id="e-add">Agregar a la lista</button></div></div>
+      <div id="staff"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="pf" novalidate>
+  <h2 id="dt" style="margin:0 0 6px;font:900 1.7rem/1 var(--head);font-style:italic">Producto</h2>
+  <label for="ph">Foto</label><input id="ph" type="file" accept="image/*"><img id="pv" class="pv" alt="" hidden>
+  <label for="f-n">Nombre</label><input id="f-n" type="text" placeholder="Ej: Pastillas de freno">
+  <label for="s-brand">Marca de moto</label><select id="s-brand"></select><input id="t-brand" type="text" placeholder="Nueva marca" hidden>
+  <label for="s-model">Modelo</label><select id="s-model"></select><input id="t-model" type="text" placeholder="Nuevo modelo" hidden>
+  <label for="s-cat">Categoría</label><select id="s-cat"></select><input id="t-cat" type="text" placeholder="Nueva categoría" hidden>
+  <label>Tipo</label>
+  <div class="radios"><label><input type="radio" name="k" value="o">Original</label><label><input type="radio" name="k" value="g">Genérico</label><label><input type="radio" name="k" value="b">Ambos</label><label><input type="radio" name="k" value="n" checked>Sin indicar</label></div>
+  <div id="w-o"><label for="pr-o">Precio original</label><input id="pr-o" type="number" min="0" step="500" inputmode="numeric"></div>
+  <div id="w-g"><label for="pr-g">Precio genérico</label><input id="pr-g" type="number" min="0" step="500" inputmode="numeric"></div>
+  <div id="w-n"><label for="pr-n">Precio</label><input id="pr-n" type="number" min="0" step="500" inputmode="numeric"></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="row2"><button type="button" class="btn ghost" id="cx">Cancelar</button><button type="button" class="btn blue" id="sv">Guardar</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+
+<script type="module">
+import {firebaseConfig} from './firebase-config.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,collection,doc,getDoc,getDocs,setDoc,deleteDoc,writeBatch} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KL={o:'Original',g:'Genérico','':'Sin indicar'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEED={"wa":"573000000000","addr":"","products":[{"id":"p1","name":"Masa trasera","brand":"Bajaj","model":"Boxer CT y KS","cat":"Ruedas","v":[{"k":"o","p":95000}]},{"id":"p2","name":"Tanque","brand":"Bajaj","model":"Boxer CT y KS","cat":"Carrocería","v":[{"k":"o","p":150000}]},{"id":"p3","name":"Careta","brand":"Bajaj","model":"Boxer CT y KS","cat":"Carrocería","v":[{"k":"o","p":null}]},{"id":"p4","name":"Tapa cadena","brand":"Bajaj","model":"Boxer CT y KS","cat":"Carrocería","v":[{"k":"","p":null}]},{"id":"p5","name":"Tapa cadena cromada","brand":"Bajaj","model":"Boxer CT y KS","cat":"Carrocería","v":[{"k":"","p":null}]},{"id":"p6","name":"Rin delantero","brand":"Bajaj","model":"Boxer CT y KS","cat":"Ruedas","v":[{"k":"","p":null}]},{"id":"p7","name":"Rin trasero","brand":"Bajaj","model":"Boxer CT y KS","cat":"Ruedas","v":[{"k":"","p":null}]},{"id":"p8","name":"Tacómetro digital","brand":"Bajaj","model":"Boxer CT y KS","cat":"Instrumentos","v":[{"k":"","p":null}]},{"id":"p9","name":"Farola LED","brand":"Bajaj","model":"Boxer CT y KS","cat":"Luces","v":[{"k":"","p":null}]},{"id":"p10","name":"Mofle","brand":"Bajaj","model":"Boxer CT y KS","cat":"Escape","v":[{"k":"g","p":120000}]},{"id":"p11","name":"Pechera de lujo","brand":"Bajaj","model":"Boxer CT y KS","cat":"Protección","v":[{"k":"","p":95000}]},{"id":"p12","name":"Disco flotante","brand":"Bajaj","model":"Boxer CT y KS","cat":"Frenos","v":[{"k":"","p":100000}]},{"id":"p13","name":"Kit de freno disco","brand":"Bajaj","model":"Boxer CT y KS","cat":"Frenos","v":[{"k":"","p":360000}]},{"id":"p14","name":"Disco delantero Twin","brand":"Bajaj","model":"NS 200","cat":"Frenos","v":[{"k":"","p":80000}]},{"id":"p15","name":"Cilindro","brand":"Bajaj","model":"NS 200","cat":"Motor","v":[{"k":"o","p":null}]},{"id":"p16","name":"Kit de arrastre","brand":"Bajaj","model":"NS 200","cat":"Transmisión","v":[{"k":"","p":null}]},{"id":"p17","name":"Monoshock","brand":"Bajaj","model":"NS 200","cat":"Suspensión","v":[{"k":"o","p":null}]},{"id":"p18","name":"Pechera","brand":"Suzuki","model":"DR 150","cat":"Protección","v":[{"k":"","p":95000}]},{"id":"p19","name":"Pechera de lujo","brand":"Honda","model":"XR 190","cat":"Protección","v":[{"k":"o","p":95000}]},{"id":"p20","name":"Disco flotante con soporte","brand":"AKT","model":"NKD 125","cat":"Frenos","v":[{"k":"","p":95000}]},{"id":"p21","name":"Sistema de freno disco completo","brand":"Hero","model":"Eco Deluxe","cat":"Frenos","v":[{"k":"","p":400000}]},{"id":"p22","name":"Slider de teflón","brand":"Universal","model":"Varias motos","cat":"Protección","v":[{"k":"","p":30000}]},{"id":"p23","name":"Guaya blindada de freno disco","brand":"Universal","model":"Varias motos","cat":"Frenos","v":[{"k":"","p":null}],"colors":["Rosado","Plata","Negro","Azul","Rojo"]},{"id":"p24","name":"Corta vientos Acerbis","brand":"Universal","model":"Varias motos","cat":"Protección","v":[{"k":"","p":60000}],"colors":["Rojo","Amarillo","Azul","Verde","Negro"]}]};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
+const num=id=>parseInt(String(id).replace(/\D/g,''),10)||0;
+const DB={
+  user:null,
+  login:()=>signInWithPopup(auth,new GoogleAuthProvider()),
+  logout:()=>signOut(auth),
+  async products(){const q=await getDocs(collection(fs,'products'));return q.docs.map(d=>d.data()).sort((a,b)=>num(a.id)-num(b.id))},
+  async product(id){const q=await getDoc(doc(fs,'products',id));return q.data()},
+  saveProduct:p=>setDoc(doc(fs,'products',p.id),p),
+  removeProduct:id=>deleteDoc(doc(fs,'products',id)),
+  async settings(){const q=await getDoc(doc(fs,'settings','store'));return q.exists()?q.data():{wa:'',addr:''}},
+  saveSettings:x=>setDoc(doc(fs,'settings','store'),x),
+  async staff(){const q=await getDocs(collection(fs,'staff'));return q.docs.map(d=>({email:d.id,role:d.data().role}))},
+  addStaff:m=>setDoc(doc(fs,'staff',m.email),{role:m.role}),
+  removeStaff:e=>deleteDoc(doc(fs,'staff',e)),
+  async seed(){const b=writeBatch(fs);SEED.products.forEach(p=>b.set(doc(fs,'products',p.id),p));b.set(doc(fs,'settings','store'),{wa:SEED.wa,addr:SEED.addr});await b.commit()},
+  uploadPhoto(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.7))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)})}
+};
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)};
+const get=id=>DB.product(id);
+
+/* acceso */
+addEventListener('unhandledrejection',()=>toast('No se pudo completar la acción. Revisa tu conexión o tus permisos.'));
+$('#bg').onclick=async()=>{$('#lm').textContent='';try{await DB.login()}catch(e){$('#lm').textContent='No se pudo iniciar sesión. Inténtalo de nuevo.'}};
+$('#out').onclick=()=>DB.logout();
+function enter(){const u=DB.user;$('#login').hidden=true;$('#app').hidden=false;$('#who').textContent=u.name;
+  $$('[data-own]').forEach(b=>b.hidden=u.role!=='owner');tab('prod');renderList()}
+onAuthStateChanged(auth,async u=>{
+  if(!u){DB.user=null;$('#app').hidden=true;$('#login').hidden=false;return}
+  let role=null;
+  try{const q=await getDoc(doc(fs,'staff',(u.email||'').toLowerCase()));role=q.exists()?q.data().role:null}catch(e){}
+  if(!role){$('#lm').textContent='La cuenta '+u.email+' no tiene permiso. Pídele al dueño que la agregue en Equipo.';await signOut(auth);return}
+  DB.user={name:u.displayName||u.email,role};enter();
+});
+function tab(t){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  ['prod','aj','eq'].forEach(x=>$('#t-'+x).hidden=x!==t);if(t==='aj')loadAj();if(t==='eq')renderStaff()}
+$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* productos */
+function rowHTML(p){return `<article class="prow glass${p.out?' out':''}" data-id="${esc(p.id)}">
+<div class="th">${p.img?`<img src="${esc(p.img)}" alt="">`:'📦'}</div>
+<div class="info"><strong>${esc(p.name)}</strong><span class="muted">${esc(p.brand)} ${esc(p.model)}, ${esc(p.cat)}</span>
+<div class="prices">${p.v.map((x,j)=>`<label>${KL[x.k]}<input type="number" min="0" step="500" inputmode="numeric" data-j="${j}" placeholder="Sin precio" value="${x.p??''}"></label>`).join('')}</div></div>
+<div class="acts"><label class="sw"><input type="checkbox" ${p.out?'checked':''}>Agotado</label><button class="btn ghost ed">Editar</button><button class="btn ghost del">Eliminar</button></div></article>`}
+async function renderList(){
+  let all;try{all=await DB.products()}catch(e){$('#list').innerHTML='<p class="muted">No se pudieron cargar los productos. Revisa las reglas de Firestore.</p>';return}
+  const q=$('#q').value.trim().toLowerCase();
+  const L=all.filter(p=>!q||(p.name+' '+p.brand+' '+p.model+' '+p.cat).toLowerCase().includes(q));
+  $('#count').textContent=all.length+' productos';
+  $('#list').innerHTML=all.length?(L.length?L.map(rowHTML).join(''):'<p class="muted">No hay productos con esa búsqueda.</p>'):(DB.user.role==='owner'?'<div class="glass card"><p>La base está vacía.</p><button class="btn blue" id="seed">Cargar los productos iniciales</button></div>':'<p class="muted">La base está vacía. Pídele al dueño que cargue los productos iniciales.</p>');
+  const sd=$('#seed');if(sd)sd.onclick=async()=>{await DB.seed();toast('Productos cargados');renderList()};
+  $$('#list .prow').forEach(r=>{const id=r.dataset.id;
+    r.querySelectorAll('input[type=number]').forEach(i=>i.onchange=async()=>{const p=await get(id);p.v[+i.dataset.j].p=i.value===''?null:Math.max(0,parseInt(i.value,10)||0);await DB.saveProduct(p);toast('Precio guardado')});
+    r.querySelector('.sw input').onchange=async e=>{const p=await get(id);p.out=e.target.checked;await DB.saveProduct(p);r.classList.toggle('out',p.out);toast(p.out?'Marcado como agotado':'Disponible de nuevo')};
+    r.querySelector('.ed').onclick=async()=>openDlg(await get(id));
+    const d=r.querySelector('.del');let arm=0;
+    d.onclick=async()=>{if(!arm){arm=1;d.textContent='¿Seguro? Toca otra vez';d.classList.add('danger');setTimeout(()=>{arm=0;d.textContent='Eliminar';d.classList.remove('danger')},3000)}else{await DB.removeProduct(id);toast('Producto eliminado');renderList()}}});
+}
+$('#q').oninput=renderList;$('#add').onclick=()=>openDlg(null);
+
+/* formulario */
+let ALL=[],editing=null,photo='';
+const val=n=>$('#s-'+n).value==='__n'?$('#t-'+n).value.trim():$('#s-'+n).value;
+function pick(n,list,cur){const s=$('#s-'+n),t=$('#t-'+n),has=!cur||list.includes(cur);
+  s.innerHTML='<option value="">Elige…</option>'+list.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('')+`<option value="__n"${has?'':' selected'}>Otra…</option>`;
+  t.hidden=has;t.value=has?'':cur;
+  s.onchange=()=>{t.hidden=s.value!=='__n';if(!t.hidden)t.focus();if(n==='brand')models('')}}
+const uniq=a=>[...new Set(a)];
+const models=cur=>pick('model',uniq(ALL.filter(x=>x.brand===val('brand')).map(x=>x.model)),cur);
+function syncK(){const k=$('input[name=k]:checked').value;$('#w-o').hidden=!(k==='o'||k==='b');$('#w-g').hidden=!(k==='g'||k==='b');$('#w-n').hidden=k!=='n'}
+$$('input[name=k]').forEach(r=>r.onchange=syncK);
+async function openDlg(p){
+  ALL=await DB.products();editing=p;photo=p?.img||'';$('#err').textContent='';
+  $('#dt').textContent=p?'Editar producto':'Agregar producto';
+  $('#f-n').value=p?.name||'';$('#ph').value='';
+  $('#pv').hidden=!photo;$('#pv').src=photo;
+  pick('brand',uniq(ALL.map(x=>x.brand)),p?.brand||'');
+  models(p?.model||'');
+  pick('cat',uniq(ALL.map(x=>x.cat)),p?.cat||'');
+  const v=p?.v||[{k:'',p:null}],k=v.length>1?'b':v[0].k||'n';
+  $$('input[name=k]').forEach(r=>r.checked=r.value===k);
+  ['o','g','n'].forEach(x=>$('#pr-'+x).value='');
+  v.forEach(x=>{$('#pr-'+(x.k||'n')).value=x.p??''});
+  syncK();$('#dlg').showModal();
+}
+$('#ph').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{photo=await DB.uploadPhoto(f);$('#pv').src=photo;$('#pv').hidden=false}catch(x){$('#err').textContent='No se pudo leer la foto.'}};
+$('#cx').onclick=()=>$('#dlg').close();
+$('#sv').onclick=async()=>{
+  const name=$('#f-n').value.trim(),brand=val('brand'),model=val('model'),cat=val('cat');
+  if(!name||!brand||!model||!cat){$('#err').textContent='Falta el nombre, la marca, el modelo o la categoría.';return}
+  const pv=id=>{const x=$('#'+id).value;return x===''?null:Math.max(0,parseInt(x,10)||0)};
+  const k=$('input[name=k]:checked').value;
+  const v=k==='b'?[{k:'o',p:pv('pr-o')},{k:'g',p:pv('pr-g')}]:k==='o'?[{k:'o',p:pv('pr-o')}]:k==='g'?[{k:'g',p:pv('pr-g')}]:[{k:'',p:pv('pr-n')}];
+  const np={...(editing||{}),id:editing?.id||'p'+Date.now(),name,brand,model,cat,v};
+  if(photo)np.img=photo;else delete np.img;
+  await DB.saveProduct(np);$('#dlg').close();toast('Producto guardado');renderList();
+};
+
+/* ajustes y equipo */
+async function loadAj(){const s=await DB.settings();$('#a-wa').value=s.wa||'';$('#a-ad').value=s.addr||''}
+$('#a-save').onclick=async()=>{await DB.saveSettings({wa:$('#a-wa').value.replace(/\D/g,''),addr:$('#a-ad').value.trim()});toast('Ajustes guardados')};
+async function renderStaff(){const L=await DB.staff();
+  $('#staff').innerHTML=L.map(m=>`<div class="glass card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><strong>${esc(m.email)}</strong><br><span class="muted">${m.role==='owner'?'Dueño':'Empleado'}</span></div><button class="btn ghost" data-e="${esc(m.email)}">Quitar</button></div>`).join('');
+  $$('#staff button').forEach(b=>b.onclick=async()=>{await DB.removeStaff(b.dataset.e);renderStaff()})}
+$('#e-add').onclick=async()=>{const e=$('#e-em').value.trim().toLowerCase();if(!e.includes('@')){toast('Escribe un correo válido');return}
+  await DB.addStaff({email:e,role:$('#e-ro').value});$('#e-em').value='';renderStaff();toast('Agregado')};
+</script>
+</body></html>
